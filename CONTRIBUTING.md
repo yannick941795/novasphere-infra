@@ -1,0 +1,11 @@
+# Conventions
+- Une branche par changement.
+- Une pull request relue avant fusion sur main.
+- Lire intégralement le plan avant chaque apply.
+- Ne jamais versionner de secrets ou de credentials AWS.
+- Ne jamais versionner les states, tfvars, clés privées ou inventaires générés.
+- Versionner .terraform.lock.hcl.
+- Utiliser le backend S3 versionné avec use_lockfile = true.
+- Le verrouillage DynamoDB est déprécié ; utiliser le verrouillage natif S3.
+- Ne jamais forcer un déverrouillage sans vérifier qu'aucune opération ne tourne.
+- Arrêter ou détruire les ressources en fin de séance ; tag S1 : v5.1.0.
