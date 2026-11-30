@@ -1,40 +1,7 @@
-# novasphere-infra
-
-Depot de depart du module Bac+5 « Terraform et Automatisation du deploiement d'infrastructures dans le cloud ».
-Il represente l'infrastructure NovaSphere en etat de fin de module Bac+4 : une instance EC2 Debian
-provisionnee par Terraform, configuree par Ansible, avec un inventaire genere automatiquement.
-
-## Prerequis
-
-- Terraform >= 1.14, AWS CLI v2 configure (`aws sts get-caller-identity` repond), ansible-core 2.21 (Python 3.12+), Git
-- Une paire de cles SSH : `ssh-keygen -t ed25519 -f ~/.ssh/novasphere -N ""`
-
-## Demarrage
-
-```bash
-cd terraform
-cp terraform.tfvars.example terraform.tfvars   # renseigner votre trigramme
-terraform init
-terraform apply
-cd ../ansible
-ansible-playbook site.yml
-curl http://$(cd ../terraform && terraform output -raw web_public_ip)
-```
-
-## Fin de journee
-
-```bash
-./scripts/stop-evening.sh     # le lendemain : ./scripts/start-morning.sh
-```
-
-En fin de module : `terraform destroy` depuis `terraform/`.
-
-## Structure
-
-```
-terraform/   versions.tf, variables.tf, main.tf, outputs.tf, inventory.tftpl
-ansible/     site.yml, ansible.cfg, roles/web (tasks, handlers, templates, defaults)
-scripts/     stop-evening.sh, start-morning.sh
-```
-
-Le fichier `ansible/inventory.ini` n'est pas versionne : il est produit par `terraform apply`.
+# NovaSphere Ops
+Depuis Ubuntu avec Terraform >=1.14, Git, gh et AWS CLI authentifiés. Décompresser les deux dossiers côte à côte. Le bucket S1 doit être versionné. Les clés projet/dev et projet/prod isolent le projet du state S1.
+1. Dans novasphere-web : terraform fmt -recursive puis git init -b main, git add ., git commit -m module, gh repo create yannick941795/novasphere-web --public --source=. --remote=origin --push, git tag v1.0.1 et git push origin v1.0.1.
+2. Sur une branche du dépôt S1, copier le contenu de novasphere-infra, y compris .github. Conserver le répertoire terraform historique. Lancer terraform fmt -recursive envs. Vérifier git diff avant commit.
+3. Dans GitHub, définir les secrets AWS_ACCESS_KEY_ID, AWS_SECRET_ACCESS_KEY, AWS_SESSION_TOKEN du lab actif et deux secrets applicatifs distincts DB_PASSWORD et PROD_DB_PASSWORD. Renouveler les trois identifiants à chaque session. Créer les environnements dev et prod ; configurer un required reviewer sur prod avant le merge. Vérifier que le forfait et la visibilité permettent cette protection.
+4. Ouvrir une PR, lire le plan commenté, fusionner. La CI planifie puis applique le plan enregistré de dev ; approuver prod. Dans chaque racine initialisée : curl --retry 12 --retry-all-errors --retry-delay 10 -fsS "http://$(terraform output -raw alb_dns_name)/". Vérifier le nom dev/prod et le statut du secret. Dérive : lancer Terraform Apply via Run workflow.
+5. Pour nettoyer, sélectionner le profil AWS novasphere. Dans chaque env : terraform init ; read -rs TF_VAR_db_password ; export TF_VAR_db_password ; terraform destroy ; unset TF_VAR_db_password. Saisir le secret correspondant et lire le plan avant confirmation. Conserver le bucket. Après vérification des preuves : git tag rendu-final && git push origin rendu-final.

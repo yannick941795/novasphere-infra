@@ -1,0 +1,2 @@
+# NovaSphere Ops · cadrage individuel
+Yannick Whitrow (yannick941795), référent Git et AWS. Master SRC. Le portail présente la disponibilité du service SaaS dans dev et prod. Chaque groupe de serveurs affiche son environnement et confirme la lecture du secret. Extension proposée : contrôle de nginx via SSM Run Command, sans instance supplémentaire. HTTPS et RDS hors périmètre du lab. Validation pédagogique à recueillir.
