@@ -1,0 +1,2 @@
+# Cadrage proposé · validation à recueillir
+NovaSphere Ops publie une page de disponibilité du service SaaS. Dev sert aux essais et prod à la démonstration. La page affiche son environnement et confirme la lecture du secret. Référent AWS proposé : Yannick Whitrow. Référent Git, suppléant, classe et signatures à confirmer en équipe. Extension : vérifier nginx par SSM Run Command, sans ressource dédiée. HTTPS et RDS écartés pour limiter les dépendances du lab.

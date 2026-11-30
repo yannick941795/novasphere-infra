@@ -1,0 +1,21 @@
+name: Audit Terraform
+on: [pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: git clone --depth 1 --branch v1.0.0 https://github.com/yannick941795/novasphere-web.git "$RUNNER_TEMP/module"
+      - run: pipx install checkov
+      - name: Analyser les deux dépôts
+        shell: bash
+        run: |
+          set -o pipefail
+          checkov -d envs -d "$RUNNER_TEMP/module" --framework terraform --compact | tee audit.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: audit-terraform
+          path: audit.txt
