@@ -1,0 +1,2 @@
+# Sécurité
+Secret de chaque environnement fourni par GitHub et variable éphémère, écrit avec value_wo. Fichier instance accessible uniquement à root. IMDSv2 requis. En compte classique limiter ssm:GetParameter à l’ARN du paramètre de l’environnement et kms:Decrypt à la clé dédiée si utilisée. Le profil précréé du lab est plus large. OIDC est fourni en exemple pour un compte classique. HTTP public réservé à la démonstration. Scan à exécuter sur les deux dépôts : checkov -d . --framework terraform ; joindre la sortie et justifier chaque exception avant gel.

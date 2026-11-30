@@ -3,21 +3,18 @@
 *.tfstate
 *.tfstate.*
 *.tfplan
-terraform.tfvars
+tfplan
+plan.txt
+*.tfvars
+*.tfvars.json
 crash.log
+crash.*.log
 
-# Ansible : inventaire genere et secrets
-ansible/inventory.ini
+# Ansible : inventaires generes et secrets
+ansible/inventory*.ini
 ansible/.vault_pass
 *.retry
 
 # Cles et environnement
 *.pem
 .env
-
-# Protections complémentaires
-*.tfvars
-*.tfvars.json
-*.key
-.env.*
-!.env.example

@@ -1,11 +1,10 @@
-# Conventions
-- Une branche par changement.
-- Une pull request relue avant fusion sur main.
-- Lire intégralement le plan avant chaque apply.
-- Ne jamais versionner de secrets ou de credentials AWS.
-- Ne jamais versionner les states, tfvars, clés privées ou inventaires générés.
-- Versionner .terraform.lock.hcl.
-- Utiliser le backend S3 versionné avec use_lockfile = true.
-- Le verrouillage DynamoDB est déprécié ; utiliser le verrouillage natif S3.
-- Ne jamais forcer un déverrouillage sans vérifier qu'aucune opération ne tourne.
-- Arrêter ou détruire les ressources en fin de séance ; tag S1 : v5.1.0.
+# RÃ¨gles d'Ã©quipe novasphere-infra
+
+- Une branche par changement, nommÃ©e `feat/â€¦` ou `fix/â€¦`.
+- Pull request relue par un autre membre avant merge sur `main`.
+- Un tag par sÃ©ance : `v5.<sÃ©ance>.0`.
+- Jamais commitÃ© : `*.tfstate*`, `*.tfvars`, `*.pem`, `.env`, `ansible/inventory*.ini`.
+- `terraform plan` lu intÃ©gralement avant tout `apply`.
+- `force-unlock` seulement aprÃ¨s avoir vÃ©rifiÃ© que personne n'a d'opÃ©ration en cours.
+- Avant de quitter : `terraform destroy`, ou `scripts/stop-evening.sh prod` si l'infra sert demain.
+- Lecture S1 : la documentation du backend S3 indique que `dynamodb_table` est dÃ©prÃ©ciÃ© au profit de `use_lockfile`.
