@@ -1,4 +1,4 @@
-# Avant rendu
-1. Yannick : publier le module et configurer le lab et les secrets.
-2. Binôme (attribution à confirmer) : exécuter Checkov, documenter les résultats et valider prod protégée.
-3. Équipe : démontrer PR → merge → ALB, détruire et poser rendu-final. Dates et signatures à compléter.
+# Suivi individuel · Yannick Whitrow
+- Vérifier le déploiement dev depuis la PR et consigner les preuves ALB et SSM.
+- Valider le déploiement prod, sa protection et la dérive.
+- Répéter la démonstration, détruire les ressources après usage et confirmer la date de gel avec l’intervenant.

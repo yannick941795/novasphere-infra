@@ -1,4 +1,5 @@
 module "vpc" {
+  #checkov:skip=CKV_TF_1:Course requires a public registry module.
   source  = "terraform-aws-modules/vpc/aws"
   version = "~> 6.0"
 
