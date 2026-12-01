@@ -3,7 +3,7 @@ data "aws_ssm_parameter" "ami" {
 }
 module "web" {
   #checkov:skip=CKV_TF_1:Course requires a named Git tag.
-  source         = "git::https://github.com/yannick941795/novasphere-web.git?ref=v1.0.1"
+  source         = "git::https://github.com/yannick941795/novasphere-web.git?ref=v1.0.2"
   ami_id         = data.aws_ssm_parameter.ami.value
   environment    = var.environment
   vpc_id         = module.vpc.vpc_id
