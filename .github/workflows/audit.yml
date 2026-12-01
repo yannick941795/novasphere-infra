@@ -7,7 +7,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: git clone --depth 1 --branch v1.0.2 https://github.com/yannick941795/novasphere-web.git "$RUNNER_TEMP/module"
+      - run: git clone --depth 1 --branch v1.0.1 https://github.com/yannick941795/novasphere-web.git "$RUNNER_TEMP/module"
       - run: pipx install checkov==3.4.12
       - name: Analyser les deux dépôts
         shell: bash
