@@ -12,3 +12,11 @@ module "web" {
   parameter      = aws_ssm_parameter.db_password.name
 }
 output "alb_dns_name" { value = module.web.alb_dns_name }
+output "demo_url" {
+  value = "http://${module.web.alb_dns_name}/"
+}
+
+
+#output "demo_target_group_arn" {
+#  value = module.web.target_group_arn
+#}
